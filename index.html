@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark和家人的德国之旅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #bdc3c7;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .month-card {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 40px;
+        }
+        .month-card::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid #3498db;
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        .left {
+            left: 0;
+        }
+        .right {
+            left: 50%;
+        }
+        .left::after {
+            right: -13px;
+        }
+        .right::after {
+            left: -13px;
+        }
+        .card-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .month-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #3498db;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 5px;
+        }
+        .place-list, .experience-list {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .place-list li, .experience-list li {
+            margin-bottom: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: #7f8c8d;
+            border-top: 2px solid #e0e0e0;
+        }
+        @media screen and (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            .month-card {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .month-card::after {
+                left: 18px;
+            }
+            .left::after, .right::after {
+                left: 18px;
+            }
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mark和家人的德国之旅</h1>
+            <p class="subtitle">2026.2 - 2026.9</p>
+        </header>
+
+        <div class="timeline">
+            <!-- 2月 -->
+            <div class="month-card left">
+                <div class="card-content">
+                    <h2 class="month-title">2月 | 启程·初遇德国</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：初到的感受/趣事</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3月 -->
+            <div class="month-card right">
+                <div class="card-content">
+                    <h2 class="month-title">3月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4月 -->
+            <div class="month-card left">
+                <div class="card-content">
+                    <h2 class="month-title">4月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5月 -->
+            <div class="month-card right">
+                <div class="card-content">
+                    <h2 class="month-title">5月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 6月 -->
+            <div class="month-card left">
+                <div class="card-content">
+                    <h2 class="month-title">6月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 7月 -->
+            <div class="month-card right">
+                <div class="card-content">
+                    <h2 class="month-title">7月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 8月 -->
+            <div class="month-card left">
+                <div class="card-content">
+                    <h2 class="month-title">8月 | 待填充主题</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：趣事/感悟</li>
+                        <li>待填充：美食/人文体验</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 9月 -->
+            <div class="month-card right">
+                <div class="card-content">
+                    <h2 class="month-title">9月 | 收官·不舍的告别</h2>
+                    <ul class="place-list">
+                        <li>【城市/景点】：待填充</li>
+                        <li>【住宿】：待填充</li>
+                    </ul>
+                    <h3>旅行点滴</h3>
+                    <ul class="experience-list">
+                        <li>待填充：离别前的趣事/感悟</li>
+                        <li>待填充：6个月旅行的总结</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Mark和家人的德国旅行记忆 | 制作于GitHub Pages</p>
+        </footer>
+    </div>
+</body>
+</html>
