@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mark和家人的德国之旅</title>
+    <title>Mark和家人的德国之旅 | 2026.2-2026.9</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
         }
         body {
-            background-color: #f5f5f5;
+            background-color: #f8f9fa;
             color: #333;
-            line-height: 1.6;
+            line-height: 1.8;
         }
         .container {
             max-width: 1200px;
@@ -23,20 +23,41 @@
         }
         header {
             text-align: center;
-            padding: 40px 0;
-            border-bottom: 2px solid #e0e0e0;
-            margin-bottom: 30px;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
         }
         h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
+            color: #0288d1;
             margin-bottom: 10px;
-            color: #2c3e50;
         }
         .subtitle {
-            font-size: 1.2rem;
-            color: #7f8c8d;
+            font-size: 1.5rem;
+            color: #546e7a;
             font-style: italic;
         }
+        /* 导航锚点 */
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #0288d1;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            color: #01579b;
+            text-decoration: underline;
+        }
+        /* 时间轴样式 */
         .timeline {
             position: relative;
             max-width: 1000px;
@@ -46,86 +67,104 @@
             content: '';
             position: absolute;
             width: 6px;
-            background-color: #bdc3c7;
+            background-color: #0288d1;
             top: 0;
             bottom: 0;
             left: 50%;
             margin-left: -3px;
+            border-radius: 3px;
         }
         .month-card {
             padding: 10px 40px;
             position: relative;
             width: 50%;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
         .month-card::after {
             content: '';
             position: absolute;
-            width: 20px;
-            height: 20px;
-            background-color: white;
-            border: 4px solid #3498db;
+            width: 24px;
+            height: 24px;
+            background-color: #fff;
+            border: 4px solid #0288d1;
             border-radius: 50%;
-            top: 15px;
+            top: 20px;
             z-index: 1;
         }
-        .left {
-            left: 0;
-        }
-        .right {
-            left: 50%;
-        }
-        .left::after {
-            right: -13px;
-        }
-        .right::after {
-            left: -13px;
-        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .left::after { right: -15px; }
+        .right::after { left: -15px; }
         .card-content {
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .card-content:hover {
+            transform: translateY(-5px);
         }
         .month-title {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-            color: #3498db;
-            border-bottom: 1px dashed #ddd;
-            padding-bottom: 5px;
+            font-size: 1.8rem;
+            color: #0288d1;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #b3e5fc;
+            padding-bottom: 10px;
         }
-        .place-list, .experience-list {
-            margin: 10px 0;
-            padding-left: 20px;
+        /* 图片展示 */
+        .photo-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .photo {
+            width: 120px;
+            height: 120px;
+            background-color: #e0f2f1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #546e7a;
+            font-size: 0.8rem;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .photo:hover {
+            opacity: 0.8;
+        }
+        .place-list, .experience-list, .feeling-list {
+            margin: 15px 0;
+            padding-left: 25px;
         }
         .place-list li, .experience-list li {
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .feeling {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 5px solid #4caf50;
         }
         footer {
             text-align: center;
-            padding: 30px 0;
-            margin-top: 50px;
-            color: #7f8c8d;
-            border-top: 2px solid #e0e0e0;
+            padding: 40px 0;
+            margin-top: 60px;
+            background-color: #0288d1;
+            color: #fff;
+            border-radius: 12px;
         }
+        /* 响应式适配 */
         @media screen and (max-width: 768px) {
-            .timeline::after {
-                left: 31px;
-            }
-            .month-card {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-            .month-card::after {
-                left: 18px;
-            }
-            .left::after, .right::after {
-                left: 18px;
-            }
-            .right {
-                left: 0;
-            }
+            .timeline::after { left: 31px; }
+            .month-card { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .month-card::after { left: 18px; }
+            .left::after, .right::after { left: 18px; }
+            .right { left: 0; }
+            h1 { font-size: 2rem; }
         }
     </style>
 </head>
@@ -133,30 +172,50 @@
     <div class="container">
         <header>
             <h1>Mark和家人的德国之旅</h1>
-            <p class="subtitle">2026.2 - 2026.9</p>
+            <p class="subtitle">2026.2 - 2026.9 六个月的漫游时光</p>
         </header>
+
+        <!-- 导航锚点 -->
+        <div class="nav">
+            <a href="#feb">2月</a>
+            <a href="#mar">3月</a>
+            <a href="#apr">4月</a>
+            <a href="#may">5月</a>
+            <a href="#jun">6月</a>
+            <a href="#jul">7月</a>
+            <a href="#aug">8月</a>
+            <a href="#sep">9月</a>
+        </div>
 
         <div class="timeline">
             <!-- 2月 -->
-            <div class="month-card left">
+            <div class="month-card left" id="feb">
                 <div class="card-content">
-                    <h2 class="month-title">2月 | 启程·初遇德国</h2>
+                    <h2 class="month-title">2月 | 启程·初遇德意志</h2>
                     <ul class="place-list">
-                        <li>【城市/景点】：待填充</li>
-                        <li>【住宿】：待填充</li>
+                        <li>【城市/景点】：待填充（如：慕尼黑·玛利亚广场）</li>
+                        <li>【住宿】：待填充（如：市中心公寓民宿）</li>
                     </ul>
                     <h3>旅行点滴</h3>
                     <ul class="experience-list">
-                        <li>待填充：初到的感受/趣事</li>
-                        <li>待填充：美食/人文体验</li>
+                        <li>待填充：初到的感受/趣事（如：机场偶遇热情的当地大叔指路）</li>
+                        <li>待填充：美食/人文体验（如：第一次尝试正宗香肠配啤酒）</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">机场合影</div>
+                        <div class="photo">玛利亚广场夜景</div>
+                        <div class="photo">特色美食打卡</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充（如：德国的严谨和热情，在初遇时就撞了个满怀）
+                    </div>
                 </div>
             </div>
 
             <!-- 3月 -->
-            <div class="month-card right">
+            <div class="month-card right" id="mar">
                 <div class="card-content">
-                    <h2 class="month-title">3月 | 待填充主题</h2>
+                    <h2 class="month-title">3月 | 待填充主题（如：古堡与莱茵河）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -166,13 +225,20 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">古堡远景</div>
+                        <div class="photo">莱茵河游船</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 4月 -->
-            <div class="month-card left">
+            <div class="month-card left" id="apr">
                 <div class="card-content">
-                    <h2 class="month-title">4月 | 待填充主题</h2>
+                    <h2 class="month-title">4月 | 待填充主题（如：春日·郁金香花海）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -182,13 +248,20 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">郁金香花田</div>
+                        <div class="photo">小镇街景</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 5月 -->
-            <div class="month-card right">
+            <div class="month-card right" id="may">
                 <div class="card-content">
-                    <h2 class="month-title">5月 | 待填充主题</h2>
+                    <h2 class="month-title">5月 | 待填充主题（如：黑森林的静谧时光）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -198,13 +271,20 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">黑森林徒步</div>
+                        <div class="photo">当地木屋民宿</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 6月 -->
-            <div class="month-card left">
+            <div class="month-card left" id="jun">
                 <div class="card-content">
-                    <h2 class="month-title">6月 | 待填充主题</h2>
+                    <h2 class="month-title">6月 | 待填充主题（如：柏林·历史与现代交融）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -214,13 +294,20 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">勃兰登堡门</div>
+                        <div class="photo">柏林墙遗址</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 7月 -->
-            <div class="month-card right">
+            <div class="month-card right" id="jul">
                 <div class="card-content">
-                    <h2 class="month-title">7月 | 待填充主题</h2>
+                    <h2 class="month-title">7月 | 待填充主题（如：汉堡·港口风情）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -230,13 +317,20 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">汉堡港口日落</div>
+                        <div class="photo">海鲜大餐</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 8月 -->
-            <div class="month-card left">
+            <div class="month-card left" id="aug">
                 <div class="card-content">
-                    <h2 class="month-title">8月 | 待填充主题</h2>
+                    <h2 class="month-title">8月 | 待填充主题（如：巴伐利亚的田园诗）</h2>
                     <ul class="place-list">
                         <li>【城市/景点】：待填充</li>
                         <li>【住宿】：待填充</li>
@@ -246,28 +340,44 @@
                         <li>待填充：趣事/感悟</li>
                         <li>待填充：美食/人文体验</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">乡村牧场</div>
+                        <div class="photo">啤酒节预热活动</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充
+                    </div>
                 </div>
             </div>
 
             <!-- 9月 -->
-            <div class="month-card right">
+            <div class="month-card right" id="sep">
                 <div class="card-content">
                     <h2 class="month-title">9月 | 收官·不舍的告别</h2>
                     <ul class="place-list">
-                        <li>【城市/景点】：待填充</li>
+                        <li>【城市/景点】：待填充（如：法兰克福·美茵河畔）</li>
                         <li>【住宿】：待填充</li>
                     </ul>
                     <h3>旅行点滴</h3>
                     <ul class="experience-list">
-                        <li>待填充：离别前的趣事/感悟</li>
-                        <li>待填充：6个月旅行的总结</li>
+                        <li>待填充：离别前的趣事/采购伴手礼</li>
+                        <li>待填充：六个月旅行的总结</li>
                     </ul>
+                    <div class="photo-group">
+                        <div class="photo">美茵河畔黄昏</div>
+                        <div class="photo">伴手礼合集</div>
+                        <div class="photo">全家合影</div>
+                    </div>
+                    <div class="feeling">
+                        <strong>旅行感悟：</strong> 待填充（如：六个月的时光，把德国的春夏秋冬都藏进了记忆里，再见不说永远，只说下次再见）
+                    </div>
                 </div>
             </div>
         </div>
 
         <footer>
             <p>© 2026 Mark和家人的德国旅行记忆 | 制作于GitHub Pages</p>
+            <p>愿每一次出发，都能遇见不一样的风景</p>
         </footer>
     </div>
 </body>
